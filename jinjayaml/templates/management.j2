@@ -10,6 +10,9 @@ ip http client local-interface {{ httpsrc.name }} vrf {{ httpsrc.vrf }}
 
 {# ip radius source interfaces #}
 {# CLI Syntax: ip radius vrf <vrfname> source-interface <intf name> #}
+{% for radsrc in ip_radius_source_interfaces %}
+ip radius vrf {{ radsrc.vrf }} source-interface {{ radsrc.name }}
+{% endfor %}
 
 
 {# mac address-table aging time #}
@@ -20,6 +23,9 @@ arp aging timeout {{ arp.aging.timeout_default }}
 
 {# dns servers #}
 {# CLI Syntax: ip name-server <serverIP> #}
+{% for dns in name_servers %}
+ip name-server {{ dns.ip_address }}
+{% endfor %}
 
 
 {# ip domain lookup interface #}
@@ -32,3 +38,4 @@ ntp server vrf {{ ntps.vrf }} {{ ntps.name }}
 
 {# clock timezone #}
 {# CLI Syntax: clock timezone <timzeon> #}
+clock timezone {{ clock.timezone }}
